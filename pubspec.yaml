@@ -1,6 +1,6 @@
 name: tray_manager
 description: This plugin allows Flutter desktop apps to define a system tray icon.
-version: 0.9.1
+version: 0.9.2
 homepage: https://github.com/leanflutter/tray_manager
 
 platforms:
@@ -20,8 +20,8 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
-  nativeapi: ^0.6.2
-  nativeapi_flutter: ^0.6.2
+  nativeapi: ^0.6.3
+  nativeapi_flutter: ^0.6.3
 
 dev_dependencies:
   flutter_test:

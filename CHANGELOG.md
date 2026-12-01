@@ -1,3 +1,7 @@
+## 0.9.2
+
+* Require nativeapi and nativeapi_flutter 0.6.3 or later.
+
 ## 0.9.1
 
 * Require nativeapi and nativeapi_flutter 0.6.2 or later.
