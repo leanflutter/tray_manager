@@ -268,16 +268,6 @@ class NativeMenuBinding {
       if (menuItem._nativeType == nativeapi.MenuItemType.checkbox) {
         nativeItem.state = menuItem._nativeState;
       }
-      final iconPath = menuItem.icon;
-      if (iconPath != null) {
-        final icon =
-            ImageAsset.fromAsset(iconPath) ??
-            nativeapi.Image.fromFile(iconPath);
-        if (icon != null) {
-          nativeItem.icon = icon;
-          _icons.add(icon);
-        }
-      }
       final submenu = menuItem.submenu;
       if (submenu != null) {
         nativeItem.submenu = _build(submenu);
@@ -298,6 +288,19 @@ class NativeMenuBinding {
       _items[menuItem] = (nativeItem, listenerId);
       menuItem._native = nativeItem;
       nativeMenu.addItem(nativeItem);
+      // On Windows the native item turns its icon into the bitmap the menu
+      // draws only once it belongs to a menu, so the icon is set after
+      // addItem: set before, it is kept but never shown.
+      final iconPath = menuItem.icon;
+      if (iconPath != null) {
+        final icon =
+            ImageAsset.fromAsset(iconPath) ??
+            nativeapi.Image.fromFile(iconPath);
+        if (icon != null) {
+          nativeItem.icon = icon;
+          _icons.add(icon);
+        }
+      }
     }
     return nativeMenu;
   }
